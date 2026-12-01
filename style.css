@@ -249,3 +249,152 @@ footer {
     background: #e1f6e9;
     color: #24764a;
 }
+
+/* Loading screen: the logo is the only rotating element. */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    background: rgba(252, 251, 254, 0.78);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 1;
+    transition: opacity 0.35s ease;
+}
+
+.loading-screen.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-logo {
+    width: 58px;
+    height: 58px;
+    animation: skill-swap-rotate 1.8s linear infinite;
+}
+
+@keyframes skill-swap-rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* Reveal sections and cards as they enter the viewport. */
+html.js-enabled [data-reveal] {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity 0.7s ease var(--reveal-delay, 0ms),
+                transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+html.js-enabled [data-reveal="left"] { transform: translate3d(-32px, 0, 0); }
+html.js-enabled [data-reveal="right"] { transform: translate3d(32px, 0, 0); }
+html.js-enabled [data-reveal].is-visible {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+}
+
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+html[data-theme="light"] .sun-icon,
+html[data-theme="dark"] .moon-icon { display: none; }
+
+/* Dark theme overrides for Bootstrap surfaces and controls. */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f2eff8;
+    --muted: #b7b2c3;
+    --accent: #b29cff;
+    --accent-light: #342d4c;
+    --surface: #211f27;
+    --page: #17161c;
+    --border: #393642;
+}
+
+html[data-theme="dark"] body { background: var(--page); color: var(--ink); }
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .hero-card,
+html[data-theme="dark"] .skill-card,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .swap-person,
+html[data-theme="dark"] .toast,
+html[data-theme="dark"] .modal-content {
+    background-color: #211f27 !important;
+    color: var(--ink);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .bg-light { background-color: #1b1921 !important; }
+html[data-theme="dark"] .navbar-brand { color: var(--ink); }
+html[data-theme="dark"] .navbar-toggler { border-color: #514c5b; }
+html[data-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+html[data-theme="dark"] .modal-content .btn-close { filter: invert(1); }
+html[data-theme="dark"] .hero-section {
+    background: radial-gradient(ellipse at 85% 20%, #2b243b 0%, transparent 44%), var(--page);
+}
+html[data-theme="dark"] .swap-person { background-color: #292631 !important; }
+html[data-theme="dark"] .learn-detail { background: #292631; }
+html[data-theme="dark"] .text-secondary,
+html[data-theme="dark"] .form-text,
+html[data-theme="dark"] .nav-link { color: #b7b2c3 !important; }
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select {
+    color: var(--ink);
+    background-color: #292731;
+    border-color: #494554;
+}
+html[data-theme="dark"] .form-control::placeholder { color: #aaa5b5; }
+html[data-theme="dark"] .form-select option { color: var(--ink); background-color: #292731; }
+html[data-theme="dark"] .btn-dark {
+    color: #17131f;
+    background-color: #b29cff;
+    border-color: #b29cff;
+}
+html[data-theme="dark"] .btn-dark:hover {
+    color: #17131f;
+    background-color: #c0b0ff;
+    border-color: #c0b0ff;
+}
+html[data-theme="dark"] .btn-outline-dark { color: var(--ink); border-color: #8f899b; }
+html[data-theme="dark"] .btn-outline-dark:hover {
+    color: #17131f;
+    background-color: #c0b0ff;
+    border-color: #c0b0ff;
+}
+html[data-theme="dark"] .category-badge { background: var(--accent-light); color: #d3c7ff; }
+html[data-theme="dark"] .text-bg-light { color: var(--ink) !important; background-color: #393642 !important; }
+html[data-theme="dark"] .loading-screen { background: rgba(23, 22, 28, 0.78); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.js-enabled [data-reveal] { visibility: visible; opacity: 1; transform: none; transition: none; }
+    .loading-logo { animation: none; }
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

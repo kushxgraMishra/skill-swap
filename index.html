@@ -19,6 +19,11 @@
 
 <body>
 
+    <div class="loading-screen" id="loadingScreen" role="status"
+         aria-live="polite" aria-label="Loading SkillSwap">
+        <img class="loading-logo" src="skill-swap-logo.svg" alt="SkillSwap logo">
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
         <div class="container py-2">
@@ -27,17 +32,24 @@
                 skill<span class="brand-accent">swap.</span>
             </a>
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-dark theme-toggle" id="themeToggle"
+                        type="button" aria-label="Switch to dark mode"
+                        aria-pressed="false" title="Switch to dark mode">
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.7 15.3A8.5 8.5 0 0 1 8.7 3.3 8.5 8.5 0 1 0 20.7 15.3Z" />
+                    </svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                    </svg>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
 
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav mx-auto gap-lg-3">
@@ -75,7 +87,7 @@
         <div class="container py-5">
             <div class="row align-items-center g-5 py-lg-5">
 
-                <div class="col-lg-7">
+                <div class="col-lg-7" data-reveal="left">
                     <span class="eyebrow">
                         LEARN SOMETHING. TEACH SOMETHING.
                     </span>
@@ -109,7 +121,7 @@
                     </p>
                 </div>
 
-                <div class="col-lg-5">
+                <div class="col-lg-5" data-reveal="right">
                     <div class="hero-card p-4 p-md-5">
                         <div class="d-flex justify-content-between
                                     align-items-center mb-4">
@@ -166,7 +178,7 @@
 
             
        <div class="d-flex flex-wrap justify-content-between
-            align-items-end gap-3 mb-4">
+            align-items-end gap-3 mb-4" data-reveal="up">
          <div>
             <span class="eyebrow">YOUR NEXT LEARNING PARTNER</span>
             <h2 class="section-title mt-2">Explore the community.</h2>
@@ -180,7 +192,7 @@
 </a>
         </div>
 
-            <div class="row g-3 mb-4">
+            <div class="row g-3 mb-4" data-reveal="up">
                 <div class="col-md-8">
                     <label for="searchInput" class="form-label">
                         Search skills or people
@@ -213,7 +225,7 @@
             <!-- JavaScript will render skill cards here -->
             <div class="row g-4" id="skillsContainer"></div>
 
-            <div id="emptyState" class="text-center py-5 d-none">
+            <div id="emptyState" class="text-center py-5 d-none" data-reveal="up">
                 <h5>No matches found</h5>
                 <p class="text-secondary">
                     Try another search or category.
@@ -226,15 +238,15 @@
 <!-- My Profile Section -->
 <section class="py-5 bg-light" id="my-profile">
     <div class="container py-4">
-        <span class="eyebrow">YOUR PERSONAL SPACE</span>
-        <h2 class="section-title mt-2">My profile.</h2>
-        <p class="text-secondary mb-4">
+        <span class="eyebrow" data-reveal="up">YOUR PERSONAL SPACE</span>
+        <h2 class="section-title mt-2" data-reveal="up">My profile.</h2>
+        <p class="text-secondary mb-4" data-reveal="up">
             Tell the community what you know and what you want to learn.
             Your profile is managed separately from Explore.
         </p>
 
         <div class="row g-4">
-            <div class="col-lg-7">
+            <div class="col-lg-7" data-reveal="left">
                 <div class="skill-card">
                     <form id="myProfileForm">
                         <div class="mb-3">
@@ -308,7 +320,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-5">
+            <div class="col-lg-5" data-reveal="right">
                 <div class="skill-card h-100">
                     <span class="eyebrow">PROFILE PREVIEW</span>
                     <div class="d-flex align-items-center gap-3 mt-4 mb-4">
@@ -343,15 +355,15 @@
 <section class="py-5" id="my-swaps">
     <div class="container py-4">
 
-        <span class="eyebrow">YOUR ACTIVITY</span>
-        <h2 class="section-title mt-2">My swaps.</h2>
-        <p class="text-secondary mb-4">
+        <span class="eyebrow" data-reveal="up">YOUR ACTIVITY</span>
+        <h2 class="section-title mt-2" data-reveal="up">My swaps.</h2>
+        <p class="text-secondary mb-4" data-reveal="up">
             Keep track of the skills you want to exchange.
         </p>
 
         <div id="requestsContainer" class="row g-3"></div>
 
-        <div id="noRequests" class="text-center py-5">
+        <div id="noRequests" class="text-center py-5" data-reveal="up">
             <h5>No swap requests yet.</h5>
             <p class="text-secondary">
                 Find someone in the community and send your first request.
@@ -367,14 +379,14 @@
     <!-- How it works -->
     <section class="py-5 bg-light" id="how-it-works">
         <div class="container py-4">
-            <div class="text-center mb-5">
+                <div class="text-center mb-5" data-reveal="up">
                 <span class="eyebrow">SIMPLE BY DESIGN</span>
                 <h2 class="section-title mt-2">Three steps. Endless learning.</h2>
             </div>
 
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="step-card p-4 h-100">
+                    <div class="step-card p-4 h-100" data-reveal="up">
                         <span class="step-number">01</span>
                         <h5 class="mt-4">Share your skills</h5>
                         <p class="text-secondary mb-0">
@@ -384,7 +396,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="step-card p-4 h-100">
+                    <div class="step-card p-4 h-100" data-reveal="up">
                         <span class="step-number">02</span>
                         <h5 class="mt-4">Find your match</h5>
                         <p class="text-secondary mb-0">
@@ -395,7 +407,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <div class="step-card p-4 h-100">
+                    <div class="step-card p-4 h-100" data-reveal="up">
                         <span class="step-number">03</span>
                         <h5 class="mt-4">Start swapping</h5>
                         <p class="text-secondary mb-0">
@@ -496,7 +508,7 @@
 
 
 <!-- Skill Swap Request Modal -->
-<div class="modal fade" id="swapModal" tabindex="-1"
+<div class="modal fade" id="swapModal" tabindex="-1" role="dialog"
      aria-labelledby="swapModalTitle" aria-hidden="true">
 
     <div class="modal-dialog modal-dialog-centered">
